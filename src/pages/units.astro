@@ -1,0 +1,180 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArtifactCard from '../components/ArtifactCard.astro';
+import type { ArtifactFrontmatter } from '../content/config';
+import { getCollection } from 'astro:content';
+
+const artifacts = await getCollection('artifacts');
+type CourseOption = ArtifactFrontmatter['course'][number];
+type PedagogyOption = ArtifactFrontmatter['pedagogy'][number];
+
+const courseSet = new Set<CourseOption>(artifacts.flatMap((artifact) => artifact.data.course));
+const pedagogySet = new Set<PedagogyOption>(artifacts.flatMap((artifact) => artifact.data.pedagogy));
+const allCourses = Array.from(courseSet).sort();
+const allPedagogy = Array.from(pedagogySet).sort();
+
+const params = Astro.url.searchParams;
+const selectedCourses = params
+  .getAll('course')
+  .filter((course): course is CourseOption => courseSet.has(course as CourseOption));
+const selectedPedagogy = params
+  .getAll('pedagogy')
+  .filter((tag): tag is PedagogyOption => pedagogySet.has(tag as PedagogyOption));
+
+const matchesFilters = (entry: (typeof artifacts)[number]) => {
+  const matchesCourse =
+    selectedCourses.length === 0 || selectedCourses.some((course) => entry.data.course.includes(course));
+  const matchesPedagogy =
+    selectedPedagogy.length === 0 || selectedPedagogy.some((tag) => entry.data.pedagogy.includes(tag));
+  return matchesCourse && matchesPedagogy;
+};
+
+const artifactStates = artifacts.map((artifact) => ({
+  artifact,
+  visible: matchesFilters(artifact)
+}));
+
+const visibleCount = artifactStates.filter((item) => item.visible).length;
+const description = 'Browse sample biology and science artifacts with filters for course and pedagogy focus.';
+---
+<BaseLayout title="Units" description={description}>
+  <div class="space-y-8">
+    <div class="text-center">
+      <h1 class="text-4xl font-bold text-gray-900 mb-4">Units &amp; Artifacts</h1>
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+        Filter by course or pedagogy to surface artifacts that align with your current planning needs. All artifacts remain visible without filters for easy browsing.
+      </p>
+      <p class="text-sm text-gray-500 mt-2" data-result-count role="status" aria-live="polite">
+        {visibleCount} artifact{visibleCount === 1 ? '' : 's'}
+      </p>
+    </div>
+
+    <div class="card p-6" data-testid="filters">
+      <div class="space-y-6">
+        <div>
+          <h2 class="text-sm font-semibold text-gray-700 mb-3">Filter by Course</h2>
+          <div class="flex flex-wrap gap-2">
+            {allCourses.map((course) => {
+              const isActive = selectedCourses.includes(course);
+              return (
+                <button
+                  type="button"
+                  class={`filter-chip ${isActive ? 'is-active' : ''}`}
+                  data-filter-button
+                  data-filter-type="course"
+                  data-filter-value={course}
+                  aria-pressed={isActive}
+                >
+                  {course}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold text-gray-700 mb-3">Filter by Pedagogy</h2>
+          <div class="flex flex-wrap gap-2">
+            {allPedagogy.map((approach) => {
+              const isActive = selectedPedagogy.includes(approach);
+              return (
+                <button
+                  type="button"
+                  class={`filter-chip ${isActive ? 'is-active' : ''}`}
+                  data-filter-button
+                  data-filter-type="pedagogy"
+                  data-filter-value={approach}
+                  aria-pressed={isActive}
+                >
+                  {approach}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2" data-testid="artifact-grid">
+      {artifactStates.map(({ artifact, visible }) => (
+        <ArtifactCard artifact={artifact} visible={visible} />
+      ))}
+    </div>
+
+    <div class={`card p-8 text-center ${visibleCount > 0 ? 'hidden' : ''}`} data-empty-state>
+      <p class="text-gray-600">No artifacts match the current filters. Try adjusting your selections to widen the results.</p>
+    </div>
+  </div>
+
+  <script type="module" is:inline>
+    const buttons = Array.from(document.querySelectorAll('[data-filter-button]'));
+    const cards = Array.from(document.querySelectorAll('[data-artifact-card]'));
+    const emptyState = document.querySelector('[data-empty-state]');
+    const resultCount = document.querySelector('[data-result-count]');
+
+    const applyFilters = () => {
+      const params = new URLSearchParams(window.location.search);
+      const courseFilters = params.getAll('course');
+      const pedagogyFilters = params.getAll('pedagogy');
+      let visible = 0;
+
+      buttons.forEach((button) => {
+        const type = button.dataset.filterType ?? '';
+        const value = button.dataset.filterValue ?? '';
+        const selected = params.getAll(type).includes(value);
+        button.setAttribute('aria-pressed', String(selected));
+        button.classList.toggle('is-active', selected);
+      });
+
+      cards.forEach((card) => {
+        if (!(card instanceof HTMLElement)) return;
+        const cardCourses = card.dataset.courses ? card.dataset.courses.split('|') : [];
+        const cardPedagogy = card.dataset.pedagogy ? card.dataset.pedagogy.split('|') : [];
+        const matchesCourse = courseFilters.length === 0 || courseFilters.some((value) => cardCourses.includes(value));
+        const matchesPedagogy = pedagogyFilters.length === 0 || pedagogyFilters.some((value) => cardPedagogy.includes(value));
+        const isVisible = matchesCourse && matchesPedagogy;
+        card.dataset.visible = String(isVisible);
+        card.classList.toggle('hidden', !isVisible);
+        if (isVisible) {
+          visible += 1;
+        }
+      });
+
+      if (emptyState instanceof HTMLElement) {
+        emptyState.classList.toggle('hidden', visible > 0);
+      }
+      if (resultCount instanceof HTMLElement) {
+        resultCount.textContent = `${visible} artifact${visible === 1 ? '' : 's'}`;
+      }
+    };
+
+    const updateQuery = (button) => {
+      const params = new URLSearchParams(window.location.search);
+      const type = button.dataset.filterType ?? '';
+      const value = button.dataset.filterValue ?? '';
+      const currentValues = params.getAll(type);
+
+      if (currentValues.includes(value)) {
+        params.delete(type);
+        currentValues.filter((item) => item !== value).forEach((item) => params.append(type, item));
+      } else {
+        params.append(type, value);
+      }
+
+      const query = params.toString();
+      const newUrl = `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`;
+      history.replaceState({}, '', newUrl);
+      applyFilters();
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => updateQuery(button));
+    });
+
+    window.addEventListener('popstate', applyFilters);
+    window.addEventListener('DOMContentLoaded', applyFilters);
+  </script>
+</BaseLayout>
+
+
+
+

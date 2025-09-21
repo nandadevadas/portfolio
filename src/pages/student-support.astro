@@ -1,0 +1,57 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const description = 'Supports include differentiation, targeted accommodations, and a progress log that keeps goals transparent.';
+---
+<BaseLayout title="Student Support" description={description}>
+  <article class="prose">
+    <h1>Differentiated Support &amp; Accommodations</h1>
+    <h2>Choice Board: Systems Inquiry Product</h2>
+    <ul>
+      <li><strong>Storyboard:</strong> Six-frame visual narrative explaining the phenomenon with captions and vocabulary supports.</li>
+      <li><strong>Podcast:</strong> Three-minute audio segment with transcript that interviews stakeholders and references evidence.</li>
+      <li><strong>Action Brief:</strong> One-page infographic recommending responses for a community partner with data citations.</li>
+    </ul>
+    <h2>Accommodations (IEP/ELL)</h2>
+    <ul>
+      <li>Extended time with chunked deadlines.</li>
+      <li>Graphic organizers and sentence stems posted digitally.</li>
+      <li>Text-to-speech and speech-to-text access.</li>
+      <li>Vocabulary previews with translated glossaries.</li>
+      <li>Strategic grouping and co-teaching conferences.</li>
+      <li>Alternative response modes (video, models, bilingual notes).</li>
+      <li>Visual timers and flexible seating choices.</li>
+      <li>Reduced note load paired with posted slides.</li>
+      <li>Frequent checks for understanding using thumbs or mini whiteboards.</li>
+      <li>Pre-assessments to activate prior knowledge and adjust entry points.</li>
+    </ul>
+    <h2>Progress Log</h2>
+    <div class="table-wrapper">
+      <table>
+        <caption class="text-sm text-gray-600">Progress log tracking dates, goals, collected evidence, and planned next steps.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Evidence</th>
+            <th scope="col">Next Step</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">2025-02-10</th>
+            <td>Clarify variables in enzyme lab.</td>
+            <td>Conference notes and updated procedure draft.</td>
+            <td>Rehearse explanation with peer and record Flip note.</td>
+          </tr>
+          <tr>
+            <th scope="row">2025-02-17</th>
+            <td>Strengthen data analysis language.</td>
+            <td>Annotated graph with teacher feedback.</td>
+            <td>Use sentence stems to revise conclusions.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,26 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const description = 'My teaching philosophy centers on inquiry, universal design, and assessment that grows confident, independent science learners.';
+---
+<BaseLayout title="Philosophy" description={description}>
+  <div class="space-y-8">
+    <div class="text-center">
+      <h1 class="text-4xl font-bold text-gray-900 mb-4">Teaching Philosophy</h1>
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+        My approach to science education centers on inquiry, universal design, and assessment that grows confident, independent learners.
+      </p>
+    </div>
+    
+    <article class="prose prose-lg max-w-none">
+      <div class="card p-8">
+        <p>
+          Every unit begins with a phenomenon that unsettles assumptions and invites students to predict, investigate, analyze, and communicate what they notice. This inquiry cycle is paired with universal design and differentiated instruction routines so learners choose entry points, tools, and representations that fit their strengths. Learning goals, co-created success criteria, and feedback moves from Growing Success stay visible on anchor charts, digital organizers, and progress logs so students know where they are going next.
+        </p>
+        <p>
+          I plan for accommodations and modifications with IEP teams before a unit launches, then refine supports daily with multilingual learners and caregivers. Sentence frames, leveled texts, and multimodal response options keep cognitive demand high while reducing language barriers. Classroom norms include silent signals, accountable talk stems, and conference rotations that ensure every voice is heard. When students see themselves in the investigations, track their growth, and feel safe to revise thinking publicly, they build the confidence and agency that sustain scientific literacy.
+        </p>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

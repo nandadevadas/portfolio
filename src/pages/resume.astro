@@ -1,0 +1,32 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const description = 'Resume snapshot with key qualifications and a downloadable PDF for detailed experience.';
+---
+<BaseLayout title="Resume" description={description}>
+  <article class="prose">
+    <h1>Resume Highlights</h1>
+    <p>
+      Download a full resume for detailed experience, certifications, and professional learning evidence.
+    </p>
+    <p>
+      <a href="/nanda-resume.pdf" class="underline" download>
+        Download PDF Resume
+      </a>
+    </p>
+    <h2>Qualifications</h2>
+    <ul>
+      <li>B.Ed., Intermediate/Senior Science &amp; Biology.</li>
+      <li>M.Sc., Biotechnology with thesis on cellular signalling.</li>
+      <li>Ontario College of Teachers certification (in process).</li>
+      <li>Additional Qualifications: Special Education Part 1, Guidance Part 1.</li>
+    </ul>
+    <h2>Tools &amp; Platforms</h2>
+    <ul>
+      <li>Google Workspace for Education, Brightspace, Microsoft Teams.</li>
+      <li>Vernier probeware, PhET simulations, Pivot Interactives.</li>
+      <li>Jamboard, Desmos, and GeoGebra for collaborative modelling.</li>
+      <li>Canva, Adobe Express, and Audacity for student-created media.</li>
+    </ul>
+  </article>
+</BaseLayout>

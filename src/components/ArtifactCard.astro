@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  artifact: CollectionEntry<'artifacts'>;
+  visible: boolean;
+}
+
+const { artifact, visible }: Props = Astro.props;
+const { data } = artifact;
+const href = `/artifacts/${artifact.slug}`;
+const courseBadges = data.course;
+const pedagogyBadges = data.pedagogy;
+const webpImage = data.coverImage;
+const fallbackImage = webpImage.endsWith('.webp') ? webpImage.replace('.webp', '.jpg') : webpImage;
+---
+<a
+  href={href}
+  data-artifact-card
+  data-courses={courseBadges.join('|')}
+  data-pedagogy={pedagogyBadges.join('|')}
+  data-visible={visible ? 'true' : 'false'}
+  class={`group relative overflow-hidden rounded-3xl bg-white shadow-lg border border-gray-100/50 hover:shadow-2xl transition-all duration-700 hover:-translate-y-3 hover:border-blue-200/50 ${visible ? '' : 'hidden'}`}
+>
+  <figure class="relative aspect-[16/9] overflow-hidden">
+    <picture>
+      <source srcset={webpImage} type="image/webp" />
+      <img
+        src={fallbackImage}
+        alt={data.title}
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+        width="640"
+        height="360"
+      />
+    </picture>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-2 group-hover:translate-y-0">
+      <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white/95 backdrop-blur-sm text-gray-700 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+        </svg>
+      </div>
+    </div>
+    <div class="absolute bottom-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+      <div class="flex h-2 w-2 rounded-full bg-blue-500 animate-pulse"></div>
+    </div>
+  </figure>
+  <div class="flex flex-1 flex-col gap-4 p-6">
+    <div>
+      <h3 class="text-xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors duration-300 mb-3">{data.title}</h3>
+      <p class="text-gray-600 leading-relaxed">{data.impact}</p>
+    </div>
+    <div class="mt-auto flex flex-wrap gap-2">
+      {courseBadges.map((badge) => (
+        <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-100/80 text-gray-700 border border-gray-200/50 hover:bg-gray-200/80 transition-colors duration-300" aria-label={`Course ${badge}`}>
+          {badge}
+        </span>
+      ))}
+      {pedagogyBadges.map((badge) => (
+        <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-100/80 text-blue-700 border border-blue-200/50 hover:bg-blue-200/80 transition-colors duration-300" aria-label={`Pedagogy ${badge}`}>
+          {badge}
+        </span>
+      ))}
+    </div>
+  </div>
+</a>

@@ -1,0 +1,49 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const description = 'Quick view of how artifacts align to Ontario science curriculum expectations across key courses.';
+---
+<BaseLayout title="Ontario Curriculum" description={description}>
+  <article class="prose">
+    <h1>Curriculum Alignment Snapshot</h1>
+    <div class="table-wrapper">
+      <table>
+        <caption class="text-sm text-gray-600">Ontario curriculum alignment snapshot highlighting artifacts, courses, and expectations addressed.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Artifact</th>
+            <th scope="col">Course</th>
+            <th scope="col">Expectations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Community Water Inquiry</th>
+            <td>SNC1W</td>
+            <td>Connects to A1, A3, and B2 by investigating local water issues, analyzing data, and communicating solutions.</td>
+          </tr>
+          <tr>
+            <th scope="row">Climate Change Case Study</th>
+            <td>SNC2D</td>
+            <td>Addresses D2 and D3 with evidence evaluation, energy pathway modelling, and action planning artifacts.</td>
+          </tr>
+          <tr>
+            <th scope="row">Photosynthesis Concept Studio</th>
+            <td>SBI3U</td>
+            <td>D2.1-D2.4 and A2 skills through collaborative labs, annotated diagrams, and reflective conferencing.</td>
+          </tr>
+          <tr>
+            <th scope="row">Homeostasis Systems Simulation</th>
+            <td>SBI3U</td>
+            <td>B3.1-B3.4 plus A2 by modeling feedback loops, collecting station data, and planning accessibility supports.</td>
+          </tr>
+          <tr>
+            <th scope="row">Genetics and Ethics Symposium</th>
+            <td>SBI4U</td>
+            <td>B2 and B3 expectations via seminars, argumentation protocols, and community partner briefs.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,60 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const description = 'Assessment artifacts highlight transparent success criteria, single-point rubrics, and reassessment routines that foster reflection.';
+---
+<BaseLayout title="Assessment" description={description}>
+  <article class="prose">
+    <h1>Assessment For, As, and Of Learning</h1>
+    <h2>Single-Point Rubric</h2>
+    <p>
+      I use a single-point rubric anchored in the four Ontario categories so students see strengths and next steps in one view. Each column prompts targeted feedback and student reflection.
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <caption class="text-sm text-gray-600">Single-point rubric showing categories, proficient evidence, and feedback prompts.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Category</th>
+            <th scope="col">Proficient Evidence</th>
+            <th scope="col">Feedback</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Knowledge &amp; Understanding</th>
+            <td>Explains concepts accurately, connects to curriculum expectations, and uses precise vocabulary.</td>
+            <td>What ideas need clarification or added evidence?</td>
+          </tr>
+          <tr>
+            <th scope="row">Thinking</th>
+            <td>Designs logical investigations, justifies reasoning, and interprets data with appropriate tools.</td>
+            <td>Where could reasoning be extended or compared?</td>
+          </tr>
+          <tr>
+            <th scope="row">Communication</th>
+            <td>Organizes information clearly for the audience, integrates visuals, and cites sources.</td>
+            <td>How could clarity, tone, or formatting improve?</td>
+          </tr>
+          <tr>
+            <th scope="row">Application</th>
+            <td>Applies learning to real problems, references course expectations, and evaluates impact.</td>
+            <td>Where else can this learning transfer?</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>SBI3U Lab Success Criteria</h2>
+    <ol>
+      <li>State the investigation question and success criteria that link directly to SBI3U D2 expectations.</li>
+      <li>Describe the procedure with variables, safety notes, and equipment diagrams.</li>
+      <li>Collect and organize qualitative and quantitative data with appropriate units.</li>
+      <li>Analyze trends, anomalies, and sources of error using course vocabulary.</li>
+      <li>Recommend next steps that connect findings to student goals or community contexts.</li>
+    </ol>
+    <h2>Reassessment Policy</h2>
+    <p>
+      Students may reassess after demonstrating new learning through reflection conferences, revision plans, or fresh evidence. We co-design a short action plan, schedule supported practice, and reassess only the specific expectations that need improvement. Latest and most consistent evidence informs grades, and earlier attempts remain as growth artifacts in the progress log.
+    </p>
+  </article>
+</BaseLayout>
